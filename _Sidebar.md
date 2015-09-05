@@ -4,3 +4,5 @@
 - [[Devices]]  
 - [[Driver Features]]  
 - [[Interesting Applications and Libraries]]  
+- Tutorials
+    - [[Logitech gaming devices using KLGD]]  
