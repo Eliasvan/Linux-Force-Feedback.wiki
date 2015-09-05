@@ -217,7 +217,7 @@ Add an entry for your new kernel in your bootloader's configuration file - see [
 
 This section is provided only for convenience in case you has an Nvidia card and use the proprietary drivers, because you won't be able to start X before reinstalling or replacing it with the Nouveau driver, but for detailed instructions please consult a tutorial specific about this subject, and/or the Nvidia manual for your driver version.
 
-Download the appropriate file for your video card from <www.nvidia.com.br> before you reboot into the compiled kernel. You can then reboot and select the kernel you just compiled in the bootloader screen, but don't boot into it right now, first add “1” to the end of the kernel line (in grub you would press the 'e' key to edit), in order to boot in runlevel 1. It should look similar to this:
+Download the appropriate file for your video card from <http://www.nvidia.com> before you reboot into the compiled kernel. You can then reboot and select the kernel you just compiled in the bootloader screen, but don't boot into it right now, first add “1” to the end of the kernel line (in grub you would press the 'e' key to edit), in order to boot in runlevel 1. It should look similar to this:
 
     linux	/boot/vmlinuz-linux root=UUID=9e0993ce-1cfc-416e-91a3-a4406e02d90c rw quiet 1
 
