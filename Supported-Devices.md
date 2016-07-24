@@ -1,1 +1,60 @@
+## Legend
+
+### Effect Type Support
+
+Full support means support for all effects the device is capable of producing in a decent manner,
+this is indicated with the following symbol:
+
+![Full support](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Progress/Complete-4.png "Full support")
+
+For example, rumble-only devices don't have to advertise the `CONSTANT` force effect type because they are physically not able producing this effect,
+nevertheless if the driver implements the `RUMBLE` effect type the device will be listed here as having full support.
+In some other cases, it may happen that a device doesn't support a particular effect type in hardware, but that it is possible to emulate this effect in a decent manner using other effects,
+then this device can only be listed as having full support when the emulation has been implemented in the driver,
+e.g., emulating a `PERIODIC` force effect using a sequence of `CONSTANT` force effects.
+
+
+### Effect Status Feedback
+
+Symbol:
+
+![Effect status feedback](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/EffectStatus-0.png "Effect status feedback")
+
+When support is available, events such as `FF_STATUS_STOPPED` and `FF_STATUS_PLAYING` are sent by the driver to the user to notify effect slot status changes.
+
+
+### Rate Limiting
+
+Symbol:
+
+![Rate limiting](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/RateLimiting-0.png "Rate limiting")
+
+When support is available, applications shouldn't be able to overflow the device with data,
+and thus the latency between the application's request and the device's physical response should remain about the same at all times.
+Learn more [here](https://github.com/Eliasvan/Linux-Force-Feedback/tree/master/tools/RateLimiting).
+
+
+## List of Supported Devices
+
+Note: feel free to add devices to this list.
+
+|  Device  |  Kernel version  |  Driver name  |  Effect type support  |  Effect status feedback  |  Rate limiting  |
+|----------|:----------------:|:-------------:|:---------------------:|:------------------------:|:---------------:|
+|  <ul><li>Logitech Driving Force / Formula EX</li><li>Logitech Momo Racing</li><li>Logitech Momo Force</li><li>Logitech Driving Force Pro</li><li>Logitech Driving Force GT</li><li>Logitech Speed Force Wireless</li><li>Logitech G25 Racing Wheel</li><li>Logitech G27 Racing Wheel</li></ul>  |  [3.14](https://github.com/torvalds/linux/commit/6b5625b2af30de6ff73402ad070dd21592681821)  |  hid-lg4ff  |  ![Intermediate support](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Progress/Complete-3.png "Intermediate support") <sup name="a_hid-lg4ff">[1](#f_hid-lg4ff)</sup>  |  ![No effect status feedback](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/EffectStatus-1.png "No effect status feedback")  |  ![No rate limiting](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/RateLimiting-1.png "No rate limiting")  |
+|  Logitech G29 Racing Wheel  |  [4.4](https://github.com/torvalds/linux/commit/29fae1c85166ef525b8b6518e749295e0c9d1e20)  |  hid-lg4ff  |  ![Intermediate support](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Progress/Complete-3.png "Intermediate support") <br/><sup name="a_hid-lg4ff">[1](#f_hid-lg4ff)</sup>  |  ![No effect status feedback](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/EffectStatus-1.png "No effect status feedback")  |  ![No rate limiting](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/RateLimiting-1.png "No rate limiting")  |
+|  Logitech G920 Driving Force Racing Wheel  |  [4.6](https://github.com/torvalds/linux/commit/ff21a635dd1a9c6ca378847160897649cdbbfae4) <sup name="a_G920-modeswitch">[2](#f_G920-modeswitch)</sup>  |  logitech-hidpp  |  ![Full support](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Progress/Complete-4.png "Full support")  |  ![No effect status feedback](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/EffectStatus-1.png "No effect status feedback") <br/><sup name="a_G920-effstat">[3](#f_G920-effstat)</sup>  |  ![Some form of rate limiting](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/RateLimiting-3.png "Some form of rate limiting") <br/><sup name="a_G920-ratelimit">[4](#f_G920-ratelimit)</sup>  |
+|  *  |  *  |  *  |  *  |  *  |  *  |
+
 TODO
+
+
+### Comments
+
+<b name="f_hid-lg4ff">1</b> `AUTOCENTER`, `CONSTANT` force effect type, full and adjustable axis range and LEDs are supported. `RAMP`, `PERIODIC`, or `CONDITION` force effects are not yet supported. [↑](#a_hid-lg4ff)
+
+<b name="f_G920-modeswitch">2</b> Additionally, version 2.4.0 of [USB_ModeSwitch](http://www.draisberghof.de/usb_modeswitch/#download) with usb-modeswitch-data package version 2016-06-12 or higher is needed,
+or at least version 2.3.0 with [this patch](http://www.draisberghof.de/usb_modeswitch/bb/viewtopic.php?f=2&t=2510).: . [↑](#a_G920-modeswitch)
+
+<b name="f_G920-effstat">3</b> The `x8123.0 forceHasFinished` notification (see [here](https://opensource.logitech.com/opensource/images/c/ce/Logitech_Force_Feedback_Protocol_V1.5.pdf)) is not handled. [↑](#a_G920-effstat)
+
+<b name="f_G920-ratelimit">4</b> Requests are put into a work queue, and when the queue grows too large this is logged, but no corrective action is taken. [↑](#a_G920-ratelimit)
