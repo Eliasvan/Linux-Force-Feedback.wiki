@@ -53,7 +53,7 @@ TODO
 <b name="f_hid-lg4ff">1</b> `AUTOCENTER`, `CONSTANT` force effect type, full and adjustable axis range and LEDs are supported. `RAMP`, `PERIODIC`, or `CONDITION` force effects are not yet supported. [↑](#a_hid-lg4ff)
 
 <b name="f_G920-modeswitch">2</b> Additionally, version 2.4.0 of [USB_ModeSwitch](http://www.draisberghof.de/usb_modeswitch/#download) with usb-modeswitch-data package version 2016-06-12 or higher is needed,
-or at least version 2.3.0 with [this patch](http://www.draisberghof.de/usb_modeswitch/bb/viewtopic.php?f=2&t=2510).: . [↑](#a_G920-modeswitch)
+or at least version 2.3.0 with [this patch](http://www.draisberghof.de/usb_modeswitch/bb/viewtopic.php?f=2&t=2510). [↑](#a_G920-modeswitch)
 
 <b name="f_G920-effstat">3</b> The `x8123.0 forceHasFinished` notification (see [here](https://opensource.logitech.com/opensource/images/c/ce/Logitech_Force_Feedback_Protocol_V1.5.pdf)) is not handled. [↑](#a_G920-effstat)
 
