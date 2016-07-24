@@ -46,7 +46,7 @@ standardizing a well-documented API that is more capable than competitors.
 
 This Wiki consists of four main parts (pages):
 - [[Documentation of Linux FF API]] (part of kernel ABI)
-- [[Devices]] (FF support by kernel)
+- [[Supported Devices]] (FF support by kernel)
 - [[Driver Features]] (kernel space)
 - [[Interesting Applications and Libraries]] (user space)
 
