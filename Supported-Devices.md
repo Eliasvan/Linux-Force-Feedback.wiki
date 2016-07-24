@@ -3,7 +3,7 @@
 ### Effect Type Support
 
 Full support means support for all effects the device is capable of producing in a decent manner,
-this is indicated with the following symbol:
+this is indicated with the following completion symbol:
 
 ![Full support](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Progress/Complete-4.png "Full support")
 
