@@ -7,11 +7,12 @@ this is indicated with the following symbol:
 
 ![Full support](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Progress/Complete-4.png "Full support")
 
-For example, rumble-only devices don't have to advertise the `CONSTANT` force effect type because they are physically not able producing this effect,
-nevertheless if the driver implements the `RUMBLE` effect type the device will be listed here as having full support.
-In some other cases, it may happen that a device doesn't support a particular effect type in hardware, but that it is possible to emulate this effect in a decent manner using other effects,
-then this device can only be listed as having full support when the emulation has been implemented in the driver,
-e.g., emulating a `PERIODIC` force effect using a sequence of `CONSTANT` force effects.
+For example, rumble-only devices don't have to advertise the `CONSTANT` force effect type because they are physically not able to produce this effect.
+Nevertheless, if the driver implements the `RUMBLE` effect type, the device will be listed here as having full support.
+
+In some other cases, it may happen that a device doesn't support a particular effect type in hardware, but that it is possible to emulate this effect in a decent manner using other effects.
+In this case the device can only be listed as having full support when the emulation has been implemented in the driver.
+For example, emulating a `PERIODIC` force effect using a sequence of `CONSTANT` force effects.
 
 
 ### Effect Status Feedback
@@ -40,7 +41,7 @@ Note: feel free to add devices to this list.
 
 |  Device  |  Kernel version  |  Driver name  |  Effect type support  |  Effect status feedback  |  Rate limiting  |
 |----------|:----------------:|:-------------:|:---------------------:|:------------------------:|:---------------:|
-|  Logitech Driving Force / Formula EX <br/> Logitech Momo Racing <br/> Logitech Momo Force <br/> Logitech Driving Force Pro <br/> Logitech Driving Force GT <br/> Logitech Speed Force Wireless <br/> Logitech G25 Racing Wheel <br/> Logitech G27 Racing Wheel  |  [3.14](https://github.com/torvalds/linux/commit/6b5625b2af30de6ff73402ad070dd21592681821)  |  hid-lg4ff  |  ![Intermediate support](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Progress/Complete-3.png "Intermediate support") <sup name="a_hid-lg4ff">[1](#f_hid-lg4ff)</sup>  |  ![No effect status feedback](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/EffectStatus-1.png "No effect status feedback")  |  ![No rate limiting](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/RateLimiting-1.png "No rate limiting")  |
+|  Logitech Driving Force / Formula EX <br/><br/> Logitech Momo Racing <br/><br/> Logitech Momo Force <br/><br/> Logitech Driving Force Pro <br/><br/> Logitech Driving Force GT <br/><br/> Logitech Speed Force Wireless <br/><br/> Logitech G25 Racing Wheel <br/><br/> Logitech G27 Racing Wheel  |  [3.14](https://github.com/torvalds/linux/commit/6b5625b2af30de6ff73402ad070dd21592681821)  |  hid-lg4ff  |  ![Intermediate support](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Progress/Complete-3.png "Intermediate support") <sup name="a_hid-lg4ff">[1](#f_hid-lg4ff)</sup>  |  ![No effect status feedback](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/EffectStatus-1.png "No effect status feedback")  |  ![No rate limiting](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/RateLimiting-1.png "No rate limiting")  |
 |  Logitech G29 Racing Wheel  |  [4.4](https://github.com/torvalds/linux/commit/29fae1c85166ef525b8b6518e749295e0c9d1e20)  |  hid-lg4ff  |  ![Intermediate support](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Progress/Complete-3.png "Intermediate support") <br/><sup name="a_hid-lg4ff">[1](#f_hid-lg4ff)</sup>  |  ![No effect status feedback](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/EffectStatus-1.png "No effect status feedback")  |  ![No rate limiting](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/RateLimiting-1.png "No rate limiting")  |
 |  Logitech G920 Driving Force Racing Wheel  |  [4.6](https://github.com/torvalds/linux/commit/ff21a635dd1a9c6ca378847160897649cdbbfae4) <sup name="a_G920-modeswitch">[2](#f_G920-modeswitch)</sup>  |  logitech-hidpp  |  ![Full support](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Progress/Complete-4.png "Full support")  |  ![No effect status feedback](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/EffectStatus-1.png "No effect status feedback") <br/><sup name="a_G920-effstat">[3](#f_G920-effstat)</sup>  |  ![No rate limiting, but ...](https://github.com/Eliasvan/Linux-Force-Feedback/blob/master/img/Features/Symbols/RateLimiting-3.png "No rate limiting, but ...") <br/><sup name="a_G920-ratelimit">[4](#f_G920-ratelimit)</sup>  |
 |  *  |  *  |  *  |  *  |  *  |  *  |
